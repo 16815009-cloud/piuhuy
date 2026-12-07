@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARU SMART IDOL 2026 - สุ่มการ์ด</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      min-height: 100vh;
+      color: #ffffff;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1100px 500px at 50% -120px, rgba(245, 196, 81, 0.42), transparent 62%),
+        radial-gradient(800px 480px at 0% 25%, rgba(212, 175, 55, 0.16), transparent 60%),
+        radial-gradient(800px 480px at 100% 80%, rgba(212, 175, 55, 0.16), transparent 60%),
+        linear-gradient(180deg, #070500 0%, #140e00 45%, #000000 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(255, 233, 160, 0.55) 1px, transparent 1px);
+      background-size: 110px 110px;
+      opacity: 0.1;
+    }
+
+    .spark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spark i {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffe9a0;
+      box-shadow: 0 0 14px 3px rgba(255, 220, 120, 0.9);
+      opacity: 0.7;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .spark i:nth-child(1) { left: 6%; top: 16%; }
+    .spark i:nth-child(2) { left: 16%; top: 68%; animation-delay: 1s; }
+    .spark i:nth-child(3) { left: 84%; top: 20%; animation-delay: 0.6s; }
+    .spark i:nth-child(4) { left: 92%; top: 62%; animation-delay: 1.4s; }
+    .spark i:nth-child(5) { left: 48%; top: 6%; animation-delay: 2s; }
+    .spark i:nth-child(6) { left: 70%; top: 90%; animation-delay: 0.3s; }
+    .spark i:nth-child(7) { left: 32%; top: 42%; animation-delay: 1.8s; width: 3px; height: 3px; }
+    .spark i:nth-child(8) { left: 60%; top: 34%; animation-delay: 0.9s; width: 3px; height: 3px; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); opacity: 0.35; }
+      50% { transform: translateY(-18px); opacity: 1; }
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin: 6px 0 26px;
+    }
+
+    .hero-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero-line span {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37);
+    }
+
+    .hero-line span:last-child {
+      background: linear-gradient(90deg, #d4af37, transparent);
+    }
+
+    .hero-line b {
+      width: 8px;
+      height: 8px;
+      background: #e6c34a;
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px #f5c451;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #fff8c0 0%, #ffe27a 38%, #c99318 68%, #fff0a0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(245, 196, 81, 0.35));
+    }
+
+    .hero p {
+      margin-top: 8px;
+      color: #e8dcc0;
+      letter-spacing: 0.32em;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .reset {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid #d4af37;
+      color: #ffe9a0;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .reset:hover {
+      background: #d4af37;
+      color: #1a1000;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+      }
+    }
+
+    .card {
+      aspect-ratio: 3 / 4.3;
+      perspective: 1100px;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+      transition: transform 0.25s ease, opacity 0.35s ease;
+    }
+
+    .card.picked {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.85);
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.25, 0.9, 0.25, 1);
+    }
+
+    .card.flipped .inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back {
+      background: linear-gradient(165deg, #322400 0%, #0a0700 48%, #211600 100%);
+      border: 2px solid #e6c34a;
+      box-shadow:
+        0 0 0 3px rgba(0, 0, 0, 0.9),
+        0 0 0 4px rgba(212, 175, 55, 0.45),
+        0 18px 38px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .back::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(230, 195, 74, 0.6);
+      border-radius: 14px;
+    }
+
+    .back::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.24) 48%, transparent 62%);
+      transform: translateX(-130%);
+      animation: shine 4.8s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+      0%, 55% { transform: translateX(-130%); }
+      85%, 100% { transform: translateX(130%); }
+    }
+
+    .logo {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 40%;
+      z-index: 2;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .logo svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .num {
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff8c0 0%, #ffe27a 35%, #d9a71a 65%, #fff0a0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(245, 196, 81, 0.65));
+      z-index: 2;
+    }
+
+    .back small {
+      color: #f0d678;
+      letter-spacing: 0.22em;
+      font-size: 9px;
+      font-weight: 700;
+      margin-top: 8px;
+      z-index: 2;
+    }
+
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid rgba(230, 195, 74, 0.85);
+      z-index: 2;
+    }
+
+    .corner.bl { left: 12px; bottom: 12px; border-top: 0; border-right: 0; }
+    .corner.br { right: 12px; bottom: 12px; border-top: 0; border-left: 0; }
+
+    .card:hover:not(.picked) {
+      transform: translateY(-7px);
+    }
+
+    .card:hover:not(.picked) .back {
+      border-color: #ffe27a;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.9), 0 0 0 4px #ffe27a, 0 24px 44px rgba(245, 196, 81, 0.28);
+    }
+
+    .front {
+      background: linear-gradient(180deg, #fffef5 0%, #fff3bd 55%, #f5d76a 100%);
+      color: #4a2f00;
+      transform: rotateY(180deg);
+      border: 2px solid #c99318;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6);
+    }
+
+    .front::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(180, 130, 10, 0.5);
+      border-radius: 13px;
+    }
+
+    .fnum {
+      font-size: 30px;
+      font-weight: 900;
+      color: #8a6508;
+      line-height: 1;
+      position: relative;
+    }
+
+    .fline {
+      width: 44px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c99318, transparent);
+      margin: 9px auto;
+      position: relative;
+    }
+
+    .kw {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.3;
+      word-break: break-word;
+      position: relative;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(560px, 100%);
+      background: linear-gradient(180deg, #fffef5, #fff0a0 55%, #f5d76a);
+      border: 3px solid #c99318;
+      border-radius: 30px;
+      padding: 32px 28px 26px;
+      text-align: center;
+      color: #4a2f00;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.85), 0 0 70px rgba(245, 196, 81, 0.28);
+      animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85) translateY(14px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .m-label {
+      font-size: 12px;
+      letter-spacing: 0.35em;
+      font-weight: 800;
+      color: #8a6508;
+    }
+
+    .m-num {
+      font-size: clamp(80px, 20vw, 118px);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff3a0, #c99318 60%, #7a4d00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 0 rgba(255, 255, 255, 0.6));
+    }
+
+    .m-kw {
+      font-size: clamp(32px, 9vw, 50px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 8px 0 24px;
+      word-break: break-word;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 17px;
+      font: inherit;
+      font-size: 19px;
+      font-weight: 900;
+      color: #3d2500;
+      cursor: pointer;
+      background: linear-gradient(180deg, #fff6a0, #f5c451 50%, #c99318);
+      box-shadow: 0 12px 28px rgba(180, 130, 10, 0.45), inset 0 1px 0 #ffffff;
+    }
+
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.98); }
+
+    .close {
+      margin-top: 12px;
+      background: none;
+      border: 0;
+      color: #8a6508;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .finish {
+      text-align: center;
+      padding: 44px 10px;
+    }
+
+    .finish h2 {
+      font-size: 34px;
+      color: #ffe27a;
+    }
+
+    .finish p {
+      color: #e8dcc0;
+      margin-top: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 36px;
+      color: rgba(232, 220, 192, 0.65);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+    }
+  </style>
+</head>
+<body>
+  <div class="spark">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-line">
+        <span></span><b></b><span></span>
+      </div>
+      <h1>ARU SMART IDOL 2026</h1>
+      <p>สุ่มการ์ด &nbsp;•&nbsp; 20 ใบ &nbsp;•&nbsp; 20 คีย์เวิร์ด</p>
+    </div>
+
+    <div class="topbar">
+      <button class="reset" type="button" onclick="resetGame()">รีเซ็ต / เริ่มใหม่</button>
+    </div>
+
+    <div class="grid" id="board"></div>
+
+    <div class="finish" id="finish" style="display: none;">
+      <h2>ครบ 20 ใบแล้ว</h2>
+      <p>กดรีเซ็ตเพื่อเล่นใหม่อีกครั้ง</p>
+    </div>
+
+    <div class="footer">ARU SMART IDOL 2026</div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="m-label">ไพ่หมายเลข</div>
+      <div class="m-num" id="mNum"></div>
+      <div class="m-kw" id="mKw"></div>
+      <button class="btn" type="button" onclick="nextCard()">เริ่มใบต่อไป</button>
+      <button class="close" type="button" onclick="closeModal()">ปิดไว้ก่อน</button>
+    </div>
+  </div>
+
+  <script>
+    var KEYWORDS = [
+      "ความเสียสละ",
+      "ความเท่าเทียม",
+      "จิตสาธารณะ",
+      "ความล้มเหลว",
+      "เทคโนโลยี",
+      "ความสำเร็จ",
+      "ปัญญาประดิษฐ์/AI",
+      "ความเหลื่อมล้ำ",
+      "ความคิดสร้างสรรค์",
+      "การเรียนรู้ตลอดชีวิต",
+      "วิสัยทัศน์",
+      "ภาวะผู้นำ",
+      "ทัศนคติ",
+      "การสื่อสาร",
+      "การรู้เท่าทันสื่อ",
+      "ความท้าทาย",
+      "การพัฒนาท้องถิ่น",
+      "เป้าหมายชีวิต",
+      "ความรับผิดชอบต่อสังคม",
+      "การเปลี่ยนแปลง"
+    ];
+
+    var LOGO_SVG =
+      '<svg viewBox="0 0 120 42" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+      '<path d="M60 3L64 11L72 8L68 15H52L48 8L56 11L60 3Z" fill="#FFE27A"/>' +
+      '<text x="60" y="25" text-anchor="middle" fill="#FFF3B0" font-size="11" font-weight="900" letter-spacing="1.5">ARU</text>' +
+      '<text x="60" y="36" text-anchor="middle" fill="#E6C34A" font-size="6.5" font-weight="700" letter-spacing="0.8">SMART IDOL 2026</text>' +
+      '</svg>';
+
+    var pickedSet = new Set();
+    var activeIndex = null;
+
+    function render() {
+      var board = document.getElementById("board");
+      var finish = document.getElementById("finish");
+      board.innerHTML = "";
+
+      for (var i = 0; i < KEYWORDS.length; i++) {
+        var num = i + 1;
+        var kw = KEYWORDS[i];
+        var isPicked = pickedSet.has(i);
+
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "card" + (isPicked ? " picked" : "");
+        card.setAttribute("data-index", String(i));
+        card.onclick = (function (idx) {
+          return function () {
+            openCard(idx);
+          };
+        })(i);
+
+        card.innerHTML =
+          '<div class="inner">' +
+            '<div class="face back">' +
+              '<div class="logo">' + LOGO_SVG + '</div>' +
+              '<div class="num">' + num + '</div>' +
+              '<small>ARU SMART IDOL</small>' +
+              '<div class="corner bl"></div>' +
+              '<div class="corner br"></div>' +
+            '</div>' +
+            '<div class="face front">' +
+              '<div class="fnum">' + num + '</div>' +
+              '<div class="fline"></div>' +
+              '<div class="kw">' + kw + '</div>' +
+            '</div>' +
+          '</div>';
+
+        board.appendChild(card);
+      }
+
+      finish.style.display = pickedSet.size >= KEYWORDS.length ? "block" : "none";
+    }
+
+    function openCard(idx) {
+      if (pickedSet.has(idx)) return;
+      activeIndex = idx;
+
+      var cardEl = document.querySelector('.card[data-index="' + idx + '"]');
+      if (cardEl) {
+        cardEl.classList.add("flipped");
+      }
+
+      document.getElementById("mNum").textContent = String(idx + 1);
+      document.getElementById("mKw").textContent = KEYWORDS[idx];
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function nextCard() {
+      if (activeIndex !== null) {
+        pickedSet.add(activeIndex);
+        activeIndex = null;
+      }
+      document.getElementById("overlay").classList.remove("open");
+      render();
+    }
+
+    function closeModal() {
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    function resetGame() {
+      pickedSet.clear();
+      activeIndex = null;
+      document.getElementById("overlay").classList.remove("open");
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
